@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>OrbitGuard — agent payment receipts</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8;margin:0;padding:2rem}
+h1{margin:0 0 .25rem}.sub{color:#9aa7c7;margin-bottom:1.5rem}
+.card{background:#141b33;border:1px solid #26315c;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:.45rem .5rem;border-bottom:1px solid #26315c;text-align:left}
+a{color:#7dd3fc}code{color:#a5b4fc}.empty{color:#9aa7c7}</style></head><body>
+<h1>🛡️ OrbitGuard</h1><div class="sub">Policy-guarded AI agent payments on Stellar — every payment below was budget-checked before signing and verified on-chain before content was served.</div>
+<div class="card" id="meta">Loading…</div>
+<div class="card"><h3>Receipts</h3><div id="receipts" class="empty">Loading…</div></div>
+<script>
+fetch('/api/receipts').then(r=>r.json()).then(d=>{
+  document.getElementById('meta').innerHTML=`Merchant <code>${d.merchant}</code> · price <b>${d.priceXlm} XLM</b>/call · ${d.receipts.length} verified payments`;
+  if(!d.receipts.length){document.getElementById('receipts').textContent='No payments yet — run npm run demo.';return;}
+  document.getElementById('receipts').innerHTML='<table><tr><th>When</th><th>Payer</th><th>Paid</th><th>Ledger</th><th>Transaction</th></tr>'+
+    d.receipts.slice().reverse().map(r=>`<tr><td>${r.at}</td><td><code>${r.payer.slice(0,8)}…</code></td><td>${r.paidXlm} XLM</td><td>${r.ledger}</td><td><a href="https://stellar.expert/explorer/testnet/tx/${r.txHash}" target="_blank">${r.txHash.slice(0,12)}…</a></td></tr>`).join('')+'</table>';
+});
+</script></body></html>
