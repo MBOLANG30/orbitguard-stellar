@@ -1,0 +1,22 @@
+{
+  "name": "orbitguard",
+  "version": "1.0.0",
+  "description": "Policy guard for AI agent payments on Stellar: budgets, allowlists, verified receipts",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "setup": "node src/setup.mjs",
+    "demo": "node src/demo.mjs",
+    "start": "node src/server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}
