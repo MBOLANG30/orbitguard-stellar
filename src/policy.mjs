@@ -9,8 +9,12 @@ export const DEFAULT_POLICY = {
 };
 
 const toStroops = (xlm) => {
-  const [whole, frac = ""] = String(xlm).split(".");
-  return BigInt(whole) * 10_000_000n + BigInt((frac + "0000000").slice(0, 7));
+  const text = String(xlm).trim();
+  const match = /^(-?)(\d+)(?:\.(\d{1,7}))?$/.exec(text);
+  if (!match) throw new TypeError(`invalid XLM amount: ${text}`);
+  const [, sign, whole, frac = ""] = match;
+  const stroops = BigInt(whole) * 10_000_000n + BigInt((frac + "0000000").slice(0, 7));
+  return sign === "-" ? -stroops : stroops;
 };
 export const fromStroops = (s) => {
   const neg = s < 0n; const v = neg ? -s : s;
