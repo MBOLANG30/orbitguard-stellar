@@ -28,3 +28,24 @@ test("stroop precision: 0.1 + 0.2 style amounts stay exact", () => {
   const r = evaluatePayment(policy, "0.3000000", pay({ amountXlm: "0.2000000" }));
   assert.equal(r.remainingAfterXlm, "4.5");
 });
+
+test("blocks negative amounts (regression: minus sign must not be ignored)", () => {
+  const r = evaluatePayment(policy, "0", pay({ amountXlm: "-0.5" }));
+  assert.equal(r.allowed, false); assert.match(r.reasons.join(" "), /amount must be positive/);
+});
+test("blocks zero amounts", () => {
+  assert.equal(evaluatePayment(policy, "0", pay({ amountXlm: "0" })).allowed, false);
+  assert.equal(evaluatePayment(policy, "0", pay({ amountXlm: "0.0000000" })).allowed, false);
+});
+test("rejects malformed amounts instead of guessing", () => {
+  for (const bad of ["abc", "1.2.3", "", "1e3", "0.12345678", "--1", "NaN"])
+    assert.throws(() => evaluatePayment(policy, "0", pay({ amountXlm: bad })), TypeError, bad);
+});
+test("boundary: exactly at per-call cap allowed, one stroop over blocked", () => {
+  assert.equal(evaluatePayment(policy, "0", pay({ amountXlm: "1" })).allowed, true);
+  assert.equal(evaluatePayment(policy, "0", pay({ amountXlm: "1.0000001" })).allowed, false);
+});
+test("boundary: smallest stroop amount allowed inside limits", () => {
+  const r = evaluatePayment(policy, "4.9999999", pay({ amountXlm: "0.0000001" }));
+  assert.equal(r.allowed, true); assert.equal(r.remainingAfterXlm, "0");
+});
