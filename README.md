@@ -32,8 +32,14 @@ official idea *"Agent wallet with real limits"*.
 
 - Agent: `GAMT3JFK2CD2SRH4TGY6HYVPLH3HIW72VI7MCSLLVVCTTKJO7MG56XTA`
 - Merchant: `GB7EUP3HSH33JIC5WVZNP7JEX6XFOLU7EIZFAQZLAF3YVH5CIXOXRGK7`
-- Demo payment (0.25 XLM, policy-approved, merchant-verified):
+- Demo payment (0.25 XLM, policy-approved, merchant-verified, ledger 6298555):
   [`b00c6c51…50cef`](https://stellar.expert/explorer/testnet/tx/b00c6c51717de01ab8642cbd5bf1a6d036203cb20994c9f3870fc118ea850cef)
+- Demo video (88s, testnet, no real funds): https://youtu.be/TmTU9dNqHYw
+- Policy tests: **11/11 passing** (`npm test`), including regression tests
+  added 22 Dec 2026 after local verification found a negative amount
+  (`-0.5` XLM) slipping past the old parser — amounts are now parsed with a
+  strict pattern, negative/zero amounts are blocked, and malformed amounts
+  throw instead of being guessed.
 
 ## How to run
 
@@ -43,7 +49,7 @@ funds involved.
 ```bash
 npm install
 npm run setup   # create + fund agent & merchant testnet accounts (.env.local, gitignored)
-npm test        # policy engine unit tests (6)
+npm test        # policy engine unit tests (11)
 npm run demo    # end-to-end: 1 allowed payment + 2 policy-blocked payments
 ```
 
