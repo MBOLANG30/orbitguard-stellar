@@ -14,6 +14,6 @@ fetch('/api/receipts').then(r=>r.json()).then(d=>{
   document.getElementById('meta').innerHTML=`Merchant <code>${d.merchant}</code> · price <b>${d.priceXlm} XLM</b>/call · ${d.receipts.length} verified payments`;
   if(!d.receipts.length){document.getElementById('receipts').textContent='No payments yet — run npm run demo.';return;}
   document.getElementById('receipts').innerHTML='<table><tr><th>When</th><th>Payer</th><th>Paid</th><th>Ledger</th><th>Transaction</th></tr>'+
-    d.receipts.slice().reverse().map(r=>`<tr><td>${r.at}</td><td><code>${r.payer.slice(0,8)}…</code></td><td>${r.paidXlm} XLM</td><td>${r.ledger}</td><td><a href="https://stellar.expert/explorer/testnet/tx/${r.txHash}" target="_blank">${r.txHash.slice(0,12)}…</a></td></tr>`).join('')+'</table>';
+    d.receipts.slice().reverse().map(r=>`<tr><td>${r.at}</td><td><code>${r.payer.slice(0,8)}…</code></td><td>${r.paidXlm} XLM</td><td>${r.ledger ?? "—"}</td><td><a href="https://stellar.expert/explorer/testnet/tx/${r.txHash}" target="_blank">${r.txHash.slice(0,12)}…</a></td></tr>`).join('')+'</table>';
 });
 </script></body></html>
