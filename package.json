@@ -2,7 +2,7 @@
   "name": "orbitguard",
   "version": "1.0.0",
   "description": "Policy guard for AI agent payments on Stellar: budgets, allowlists, verified receipts",
-  "main": "index.js",
+  "main": "src/agent.mjs",
   "directories": {
     "test": "test"
   },
