@@ -8,7 +8,7 @@ export const DEFAULT_POLICY = {
   allowedAssets: ["native"], // "native" = XLM; extend with "CODE:ISSUER"
 };
 
-const toStroops = (xlm) => {
+export const toStroops = (xlm) => {
   const text = String(xlm).trim();
   const match = /^(-?)(\d+)(?:\.(\d{1,7}))?$/.exec(text);
   if (!match) throw new TypeError(`invalid XLM amount: ${text}`);
