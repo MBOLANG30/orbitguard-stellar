@@ -2,14 +2,14 @@
 // Every payment is policy-checked BEFORE signing; a blocked payment never
 // reaches the network, and every allowed payment leaves a receipt.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { evaluatePayment } from "./policy.mjs";
+import { evaluatePayment, toStroops, fromStroops } from "./policy.mjs";
 import { payXlm } from "./stellar.mjs";
 
 const LEDGER = new URL("../agent-ledger.json", import.meta.url).pathname;
 const loadLedger = () => (existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, "utf8")) : []);
 export const spentTodayXlm = (ledger = loadLedger()) => {
   const today = new Date().toISOString().slice(0, 10);
-  return ledger.filter((r) => r.at.startsWith(today)).reduce((s, r) => s + Number(r.amountXlm), 0).toFixed(7);
+  return fromStroops(ledger.filter((r) => r.at.startsWith(today)).reduce((s, r) => s + toStroops(r.amountXlm), 0n));
 };
 
 /**
