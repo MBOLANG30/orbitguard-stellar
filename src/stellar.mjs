@@ -1,4 +1,5 @@
 import { Horizon, Keypair, TransactionBuilder, Operation, Asset, Memo, Networks } from "@stellar/stellar-sdk";
+import { toStroops, fromStroops } from "./policy.mjs";
 
 export const HORIZON = process.env.HORIZON_URL ?? "https://horizon-testnet.stellar.org";
 export const NETWORK = process.env.STELLAR_NETWORK === "public" ? Networks.PUBLIC : Networks.TESTNET;
@@ -38,8 +39,8 @@ export async function verifyPayment({ txHash, destination, amountXlm, nonce }) {
   const ops = await server.operations().forTransaction(txHash).call();
   const paid = ops.records
     .filter((o) => o.type === "payment" && o.to === destination && o.asset_type === "native")
-    .reduce((sum, o) => sum + Number(o.amount), 0);
-  if (paid < Number(amountXlm))
-    return { ok: false, reason: `paid ${paid} XLM, need ${amountXlm} XLM to ${destination}` };
-  return { ok: true, payer: tx.source_account, paidXlm: paid.toFixed(7), ledger: tx.ledger };
+    .reduce((sum, o) => sum + toStroops(o.amount), 0n);
+  if (paid < toStroops(amountXlm))
+    return { ok: false, reason: `paid ${fromStroops(paid)} XLM, need ${amountXlm} XLM to ${destination}` };
+  return { ok: true, payer: tx.source_account, paidXlm: fromStroops(paid), ledger: tx.ledger };
 }
