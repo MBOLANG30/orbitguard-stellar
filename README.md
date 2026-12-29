@@ -32,10 +32,20 @@ official idea *"Agent wallet with real limits"*.
 
 - Agent: `GAMT3JFK2CD2SRH4TGY6HYVPLH3HIW72VI7MCSLLVVCTTKJO7MG56XTA`
 - Merchant: `GB7EUP3HSH33JIC5WVZNP7JEX6XFOLU7EIZFAQZLAF3YVH5CIXOXRGK7`
-- Demo payment (0.25 XLM, policy-approved, merchant-verified, ledger 6298555):
-  [`b00c6c51…50cef`](https://stellar.expert/explorer/testnet/tx/b00c6c51717de01ab8642cbd5bf1a6d036203cb20994c9f3870fc118ea850cef)
+- Demo payments (policy-approved, merchant-verified via Horizon):
+  - 0.25 XLM, 17 Dec 2026, ledger 6298555:
+    [`b00c6c51…50cef`](https://stellar.expert/explorer/testnet/tx/b00c6c51717de01ab8642cbd5bf1a6d036203cb20994c9f3870fc118ea850cef)
+  - 0.25 XLM, 29 Dec 2026, ledger 6503438:
+    [`441389f8…fb4b`](https://stellar.expert/explorer/testnet/tx/441389f8af6d2ba8a7caa8052b0a515648cd8471b2ffb822fb7f74484f44fb4b)
+  - 0.5 XLM, 29 Dec 2026, ledger 6503439:
+    [`b2716bdc…c079`](https://stellar.expert/explorer/testnet/tx/b2716bdc62796617b24a2b9999a93e0ae8b8c24daf4597fe8a7be9738880c079)
+- The same 29 Dec run (`node src/scenarios.mjs`) proved three distinct
+  policy blocks live — per-call cap, merchant allowlist, exhausted daily
+  budget. Blocked payments never reach the network, so they have no tx.
+- Interactive demo (policy simulator + real receipts):
+  https://mbolang30.github.io/orbitguard-stellar/
 - Demo video (88s, testnet, no real funds): https://youtu.be/TmTU9dNqHYw
-- Policy tests: **12/12 passing** (`npm test`), including regression tests
+- Policy tests: **16/16 passing** (`npm test`), including regression tests
   added 22 Dec 2026 after local verification found a negative amount
   (`-0.5` XLM) slipping past the old parser — amounts are now parsed with a
   strict pattern, negative/zero amounts are blocked, and malformed amounts
@@ -51,8 +61,9 @@ funds involved.
 ```bash
 npm install
 npm run setup   # create + fund agent & merchant testnet accounts (.env.local, gitignored)
-npm test        # unit tests (12)
+npm test        # unit tests (16)
 npm run demo    # end-to-end: 1 allowed payment + 2 policy-blocked payments
+node src/scenarios.mjs  # extended: 2 allowed (0.25/0.5 XLM) + 3 distinct blocks
 ```
 
 Merchant server + dashboard on its own:
@@ -102,6 +113,8 @@ const { body, txHash } = await fetchPaid("https://api.example.com/quote", {
 | `src/stellar.mjs` | Horizon helpers: friendbot, payment, verification |
 | `src/setup.mjs` / `src/demo.mjs` | Testnet account setup / end-to-end demo |
 | `public/index.html` | Receipts dashboard |
-| `test/policy.test.mjs` | Policy unit tests |
+| `src/scenarios.mjs` | Extended live scenario run (2 allowed + 3 blocks) |
+| `docs/index.html` | Public demo: policy simulator + real testnet receipts |
+| `test/*.test.mjs` | Policy, ledger and scenario unit tests (16) |
 
 MIT licensed.
