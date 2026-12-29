@@ -42,5 +42,6 @@ export async function verifyPayment({ txHash, destination, amountXlm, nonce }) {
     .reduce((sum, o) => sum + toStroops(o.amount), 0n);
   if (paid < toStroops(amountXlm))
     return { ok: false, reason: `paid ${fromStroops(paid)} XLM, need ${amountXlm} XLM to ${destination}` };
-  return { ok: true, payer: tx.source_account, paidXlm: fromStroops(paid), ledger: tx.ledger };
+  // SDK exposes the ledger number as ledger_attr (tx.ledger is a call builder).
+  return { ok: true, payer: tx.source_account, paidXlm: fromStroops(paid), ledger: tx.ledger_attr };
 }
